@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏆 MUNDIAL 2026 - CALENDARIO</title>
+    <style>
+        *{ margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', sans-serif; }
+        body{ background:linear-gradient(135deg,#0a3d62 0%,#1e6b8c 100%); min-height:100vh; padding:20px; color:white; }
+        h1 { text-align: center; margin-bottom: 20px; color: #FFD700; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
+        
+        .filtros { display:flex; gap:10px; justify-content:center; margin-bottom:20px; flex-wrap: wrap; }
+        .filtros button { background:#FFD700; color:#0a3d62; border:none; padding:10px 15px; border-radius:20px; cursor:pointer; font-weight:bold; }
+        .filtros button:hover { transform:scale(1.05); }
+
+        .card { 
+            background: rgba(255, 255, 255, 0.1); 
+            padding: 15px 20px; 
+            margin: 8px 0; 
+            border-radius: 12px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            border-left: 4px solid #FFD700;
+        }
+
+        .card span { flex: 1; font-weight: bold; }
+        .card span:first-child { text-align: left; }
+        .card span:nth-child(2) { text-align: center; color: #FFD700; font-size: 1.1em; }
+        .card span:last-child { text-align: right; }
+
+        .estado { font-size: 10px; opacity: 0.7; text-align: center; margin-top: 15px; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+
+<h1>🏆 FIFA WORLD CUP 2026</h1>
+
+<div class="filtros">
+    <button onclick="renderizar('todos')">🏆 Todos</button>
+    <button onclick="renderizar('envivo')">🔴 En Vivo</button>
+    <button onclick="renderizar('programados')">⏳ Próximos</button>
+    <button onclick="renderizar('finalizados')">✅ Finalizados</button>
+</div>
+
+<div id="app"></div>
+
+<script>
+const partidos = [
+    { status: 'FT', home: 'México', away: 'Sudáfrica', goalsHome: 2, goalsAway: 0 },
+    { status: 'FT', home: 'Corea del Sur', away: 'República Checa', goalsHome: 2, goalsAway: 1 },
+    { status: 'FT', home: 'Canadá', away: 'Bosnia y Herzegovina', goalsHome: 1, goalsAway: 1 },
+    { status: 'FT', home: 'Estados Unidos', away: 'Paraguay', goalsHome: 4, goalsAway: 1 },
+    { status: 'FT', home: 'Catar', away: 'Suiza', goalsHome: 1, goalsAway: 1 },
+    { status: 'FT', home: 'Brasil', away: 'Marruecos', goalsHome: 1, goalsAway: 1 },
+    { status: 'FT', home: 'Haití', away: 'Escocia', goalsHome: 0, goalsAway: 1 },
+    { status: 'FT', home: 'Australia', away: 'Turquía', goalsHome: 2, goalsAway: 0 },
+    { status: 'FT', home: 'Alemania', away: 'Curazao', goalsHome: 7, goalsAway: 1 },
+    { status: 'FT', home: 'Países Bajos', away: 'Japón', goalsHome: 2, goalsAway: 2 },
+    { status: 'FT', home: 'Costa de Marfil', away: 'Ecuador', goalsHome: 1, goalsAway: 0 },
+    { status: 'FT', home: 'Suecia', away: 'Túnez', goalsHome: 5, goalsAway: 1 },
+    { status: 'FT', home: 'España', away: 'Cabo Verde', goalsHome: 0, goalsAway: 0 },
+    { status: 'FT', home: 'Bélgica', away: 'Egipto', goalsHome: 1, goalsAway: 1 },
+    { status: 'FT', home: 'Arabia Saudita', away: 'Uruguay', goalsHome: 1, goalsAway: 1 },
+    { status: 'FT', home: 'Irán', away: 'Nueva Zelanda', goalsHome: 2, goalsAway: 2 },
+    { status: 'FT', home: 'Francia', away: 'Senegal', goalsHome: 3, goalsAway: 1 },
+    { status: 'FT', home: 'Irak', away: 'Noruega', goalsHome: 1, goalsAway: 4 },
+    { status: 'LIVE', home: 'Argentina', away: 'Argelia', goalsHome: 1, goalsAway: 0 },
+    { status: 'NS', home: 'Austria', away: 'Jordania', goalsHome: null, goalsAway: null },
+    { status: 'NS', home: 'Portugal', away: 'RD Congo', goalsHome: null, goalsAway: null },
+    { status: 'NS', home: 'Inglaterra', away: 'Croacia', goalsHome: null, goalsAway: null },
+    { status: 'NS', home: 'Ghana', away: 'Panamá', goalsHome: null, goalsAway: null },
+    { status: 'NS', home: 'Uzbekistán', away: 'Colombia', goalsHome: null, goalsAway: null }
+];
+
+function renderizar(filtro) {
+    const app = document.getElementById('app');
+    app.innerHTML = '';
+    
+    let lista = partidos;
+    if (filtro === 'envivo') lista = partidos.filter(p => p.status === 'LIVE');
+    if (filtro === 'programados') lista = partidos.filter(p => p.status === 'NS');
+    if (filtro === 'finalizados') lista = partidos.filter(p => p.status === 'FT');
+    
+    lista.forEach(p => {
+        const div = document.createElement('div');
+        const estadoTexto = p.status === 'FT' ? '✅ FINALIZADO' : (p.status === 'LIVE' ? '🔴 EN VIVO' : '⏳ PROGRAMADO');
+        
+        div.innerHTML = `
+            <div class="estado">${estadoTexto}</div>
+            <div class="card">
+                <span>${p.home}</span>
+                <span>${p.goalsHome !== null ? p.goalsHome + ' - ' + p.goalsAway : 'VS'}</span>
+                <span>${p.away}</span>
+            </div>
+        `;
+        app.appendChild(div);
+    });
+}
+
+renderizar('todos');
+</script>
+</body>
+</html>
